@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Vale — an open-world adventure</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20width='32'%20height='32'%3E%3Ccircle%20cx='16'%20cy='16'%20r='13'%20fill='%23f2a541'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='6'%20fill='%232e6f5e'/%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #14201c;
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+    overflow: hidden;
+  }
+  #stage {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 50% 40%, #24473a 0%, #14201c 70%);
+  }
+  #game {
+    width: min(100vw, 177.78vh);
+    height: min(56.25vw, 100vh);
+    display: block;
+    border-radius: 6px;
+    box-shadow: 0 18px 60px rgba(0,0,0,.55);
+    cursor: crosshair;
+    background: #79b06a;
+  }
+  #fallback {
+    position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%);
+    color: #cfe6d8; font-size: 13px; letter-spacing: .04em;
+    text-shadow: 0 1px 3px rgba(0,0,0,.8); pointer-events: none;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="Emberfall Vale open world game"></canvas>
+</div>
+<script src="src/world.js"></script>
+<script src="src/render.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
